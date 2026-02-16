@@ -12,8 +12,9 @@ export function HeroPatternBackground() {
       aria-hidden
     >
       <div
-        className="h-full w-full animate-hero-pattern"
+        className="w-full animate-hero-pattern"
         style={{
+          height: "calc(100% + 750px)",
           backgroundImage: "url('/pattern.svg')",
           backgroundRepeat: "repeat",
           backgroundSize: "600px",

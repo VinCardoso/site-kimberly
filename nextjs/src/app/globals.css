@@ -35,15 +35,17 @@ body {
 }
 
 /* Animação do padrão do hero - subindo devagar de forma infinita */
+/* Usa transform (GPU) em vez de background-position para movimento mais fluido */
 @keyframes hero-pattern {
   0% {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    background-position: 0 750px;
+    transform: translate3d(0, -750px, 0);
   }
 }
 
 .animate-hero-pattern {
-  animation: hero-pattern 90s linear infinite;
+  will-change: transform;
+  animation: hero-pattern 120s linear infinite;
 }
