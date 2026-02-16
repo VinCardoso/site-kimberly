@@ -1,0 +1,20 @@
+# Override para desenvolvimento: apenas Postgres + Strapi
+# Uso: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up postgres strapi
+# Next.js roda localmente: cd nextjs && npm run dev
+
+services:
+  strapi:
+    build:
+      context: ./strapi
+      dockerfile: Dockerfile.dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./strapi/src:/app/src
+      - strapi_uploads:/app/public/uploads
+    command: npm run develop
+
+  nextjs:
+    profiles:
+      - production
+    # Next.js não sobe por padrão no dev - rode localmente

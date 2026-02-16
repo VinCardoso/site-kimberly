@@ -1,0 +1,51 @@
+{
+  "kind": "singleType",
+  "collectionName": "abouts",
+  "info": {
+    "singularName": "about",
+    "pluralName": "abouts",
+    "displayName": "Nossa Essência",
+    "description": "Conteúdo da página Sobre / Nossa Essência"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "biography": {
+      "type": "richtext",
+      "required": true
+    },
+    "formation": {
+      "type": "richtext"
+    },
+    "experience": {
+      "type": "richtext"
+    },
+    "oab": {
+      "type": "string"
+    },
+    "specializations": {
+      "type": "richtext"
+    },
+    "mission": {
+      "type": "text"
+    },
+    "vision": {
+      "type": "text"
+    },
+    "values": {
+      "type": "richtext"
+    },
+    "approach": {
+      "type": "richtext"
+    },
+    "whyFamilyLaw": {
+      "type": "richtext"
+    }
+  }
+}

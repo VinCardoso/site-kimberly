@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "contacts",
+  "info": {
+    "singularName": "contact",
+    "pluralName": "contacts",
+    "displayName": "Contato",
+    "description": "Conteúdo da página de contato"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "pageTitle": {
+      "type": "string"
+    },
+    "introText": {
+      "type": "richtext"
+    },
+    "faqItems": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "differentials",
+  "info": {
+    "singularName": "differential",
+    "pluralName": "differentials",
+    "displayName": "Diferencial",
+    "description": "Diferenciais do escritório (usado na Home)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

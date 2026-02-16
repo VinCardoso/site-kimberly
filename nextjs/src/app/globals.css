@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Kimberly Barreto Advocacia - Design System */
+:root {
+  --deep-olive: #17281e;
+  --emerald-shadow: #0d3e2e;
+  --cream-clean: #ffefd5;
+  --white: #ffffff;
+  --background: var(--white);
+  --foreground: var(--deep-olive);
+}
+
+@theme inline {
+  --color-deep-olive: var(--deep-olive);
+  --color-emerald-shadow: var(--emerald-shadow);
+  --color-cream-clean: var(--cream-clean);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-garamond), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+.font-heading {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-garamond), Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-garamond), Georgia, serif;
+}
