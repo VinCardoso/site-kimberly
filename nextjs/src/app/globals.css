@@ -33,3 +33,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-garamond), Georgia, serif;
 }
+
+/* Animação do padrão do hero - subindo devagar de forma infinita */
+@keyframes hero-pattern {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 750px;
+  }
+}
+
+.animate-hero-pattern {
+  animation: hero-pattern 90s linear infinite;
+}

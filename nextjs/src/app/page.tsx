@@ -5,6 +5,8 @@ import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { HeroHome } from "@/components/HeroHome";
+import { ScrollRevealQuote } from "@/components/ScrollRevealQuote";
+import { AreasStickySection } from "@/components/AreasStickySection";
 
 export default async function HomePage() {
   const [home, areas, differentials, { articles }] = await Promise.all([
@@ -14,9 +16,6 @@ export default async function HomePage() {
     getArticles({ pageSize: 3 }),
   ]);
 
-  const presentationText =
-    home?.presentationText ??
-    "O escritório Kimberly Barreto Advocacia é especializado em Direito das Famílias e Sucessões, com foco em soluções personalizadas e atendimento humanizado.";
   const ctaText =
     home?.ctaText ??
     "O escritório está à disposição para esclarecer dúvidas e avaliar casos relacionados a Direito de Família e Sucessões. Os canais de contato estão disponíveis.";
@@ -27,44 +26,14 @@ export default async function HomePage() {
 
       <Section variant="white">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-body text-lg leading-relaxed">
-              {typeof presentationText === "string"
-                ? presentationText
-                : "O escritório Kimberly Barreto Advocacia é especializado em Direito das Famílias e Sucessões."}
-            </p>
-            <Button href="/nossa-essencia" className="mt-6">
-              Saiba mais
-            </Button>
+          <ScrollRevealQuote />
+          <div className="mt-8 text-center">
+            <Button href="/nossa-essencia">Conheça nossa essência</Button>
           </div>
         </Container>
       </Section>
 
-      <Section variant="cream">
-        <Container>
-          <h2 className="font-heading mb-12 text-center text-3xl font-normal md:text-4xl">
-            Áreas de Atuação
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {(areas.length > 0 ? areas : getPlaceholderAreas()).map((area) => (
-              <Card key={area.slug} href={`/areas/${area.slug}`}>
-                <h3 className="font-heading text-xl font-semibold text-[var(--deep-olive)]">
-                  {area.title}
-                </h3>
-                <p className="mt-2 font-body text-sm text-[var(--deep-olive)]/80">
-                  {area.shortDescription || area.description?.slice(0, 100) + "..."}
-                </p>
-                <span className="mt-4 inline-block font-body text-sm text-[var(--emerald-shadow)]">
-                  Saiba mais
-                </span>
-              </Card>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Button href="/areas">Ver todas as áreas</Button>
-          </div>
-        </Container>
-      </Section>
+      <AreasStickySection areas={areas.length > 0 ? areas : getPlaceholderAreas()} />
 
       <Section variant="dark">
         <Container>
@@ -158,7 +127,7 @@ function getPlaceholderAreas() {
   return [
     { slug: "direito-de-familia", title: "Direito de Família", shortDescription: "Divórcio, guarda, pensão alimentícia e mais.", description: "" },
     { slug: "direito-das-sucessoes", title: "Direito das Sucessões", shortDescription: "Inventário, planejamento sucessório e testamento.", description: "" },
-    { slug: "direito-internacional", title: "Direito Internacional", shortDescription: "Casos com elemento internacional.", description: "" },
+    { slug: "direito-internacional-de-familia-e-sucessoes", title: "Direito Internacional de Família e Sucessões", shortDescription: "Casos com elemento internacional.", description: "" },
     { slug: "consultoria-juridica", title: "Consultoria Jurídica", shortDescription: "Orientação preventiva e pareceres.", description: "" },
   ];
 }
